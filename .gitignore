@@ -1,0 +1,9 @@
+# Configurazione reale.
+# Si committa solo config.env.example con valori finti.
+config.env
+
+# Nome standard per le variabili d'ambiente.
+.env
+
+# Token OAuth2 (provvisorio: da adattare quando si scrive l'autenticazione).
+*.token
