@@ -1,0 +1,42 @@
+# =============================================================================
+# pyproject.toml: file di configurazione del progetto Python.
+# Contiene: nome e dipendenze del progetto, configurazione di ruff e pytest.
+# =============================================================================
+
+[project]
+name = "aura-poc"
+version = "0.0.0"
+description = "AURA: server e client MCP per le KNX IoT 3rd Party API (PoC)"
+
+# TODO (programmatore): allineare alla versione di Python scelta.
+requires-python = ">=3.13"
+
+# Librerie necessarie per FAR FUNZIONARE il programma.
+# TODO (programmatore): aggiungere qui le librerie quando servono
+# (esempio: "fastmcp", "httpx"), con la versione fissata (esempio: "httpx==0.28.1").
+# Ogni libreria aggiunta va motivata nella Pull Request.
+dependencies = []
+
+# Librerie necessarie solo per SVILUPPARE (controlli e test), non per
+# eseguire il programma.
+[project.optional-dependencies]
+dev = [
+    "ruff",  # linter + formatter
+    "pytest",  # esecuzione dei test
+    "pytest-cov",  # misura della copertura dei test
+    # TODO: aggiungere il verificatore di tipi quando si sceglie
+    # (mypy oppure ty).
+    # TODO: fissare le versioni (esempio: "ruff==0.x.y") per avere
+    # lo stesso risultato in locale e in CI.
+]
+
+# ruff: regole di linter e formatter
+[tool.ruff]
+line-length = 88
+
+# pytest: dove cercare i test
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# TODO (programmatore): quando esiste codice in src/, aggiungere:
+# pythonpath = ["src"]
+# così i test possono importarlo.

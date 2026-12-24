@@ -1,0 +1,53 @@
+# =============================================================================
+# CI: controlli automatici su ogni Pull Request e dopo ogni merge.
+# Se un passo fallisce, la Pull Request non può essere integrata.
+# =============================================================================
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop, main]
+
+jobs:
+  # Il nome del job ("ci") è quello che la branch protection
+  # usa come controllo obbligatorio. 
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      # Scarica il codice del repository nella macchina della CI.
+      - uses: actions/checkout@v4
+
+      # Installa Python.
+      - uses: actions/setup-python@v5
+        with:
+          # TODO (programmatore): usare la stessa versione di pyproject.toml.
+          python-version: "3.13"
+
+      # Installa gli strumenti di controllo.
+      - name: Installazione dipendenze
+        # TODO (programmatore): quando esiste il primo codice in src/,
+        # sostituire con:  pip install -e ".[dev]"
+        # (richiede di aggiungere in pyproject.toml la sezione di build,
+        # ad esempio [build-system] con setuptools).
+        run: pip install ruff pytest pytest-cov
+
+      # Cerca errori e cattive pratiche nel codice.
+      - name: Linter
+        run: ruff check .
+
+      # Controlla che il codice sia formattato correttamente.
+      - name: Formattazione
+        run: ruff format --check .
+
+      # Esegue i test di unità.
+      - name: Test di unità
+        run: pytest tests/unit
+
+      # TODO: aggiungere la verifica dei tipi quando si sceglie
+      # lo strumento (mypy oppure ty).
+      # TODO: aggiungere la build dell'immagine Docker quando
+      # esiste il Dockerfile.
+      # TODO: aggiungere eventuale controllo di copertura minima
+      # (pytest --cov --cov-fail-under=75).
