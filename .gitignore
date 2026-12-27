@@ -1,9 +1,46 @@
-# Configurazione reale.
-# Si committa solo config.env.example con valori finti.
+# Configurazione reale e variabili d'ambiente.
+# Si committa solo config.env.example (o .env.example) con valori fittizi.
 config.env
-
-# Nome standard per le variabili d'ambiente.
+config.*.env
 .env
+.env.*
+!config.env.example
+!.env.example
 
-# Token OAuth2 (provvisorio: da adattare quando si scrive l'autenticazione).
+# Token OAuth2, segreti e certificati.
 *.token
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+secrets/
+
+# Override Docker locali.
+docker-compose.override.yml
+compose.override.yml
+
+# Log, file temporanei e report locali.
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*.swo
+coverage/
+
+# Sistema operativo.
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# Editor e IDE.
+.vscode/
+.idea/
+*.code-workspace
+*.sublime-workspace
+
+# Dipendenze e artefatti di build (da completare dopo la scelta dello stack tecnologico).
