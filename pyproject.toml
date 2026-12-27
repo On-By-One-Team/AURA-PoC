@@ -8,8 +8,9 @@ name = "aura-poc"
 version = "0.0.0"
 description = "AURA: server e client MCP per le KNX IoT 3rd Party API (PoC)"
 
-# TODO (programmatore): allineare alla versione di Python scelta.
-requires-python = ">=3.13"
+# Versione minima di Python supportata dal progetto.
+# TODO (programmatore): alzarla se il gruppo sceglie una versione più recente.
+requires-python = ">=3.12"
 
 # Librerie necessarie per FAR FUNZIONARE il programma.
 # TODO (programmatore): aggiungere qui le librerie quando servono
@@ -35,7 +36,7 @@ line-length = 88
 
 # mypy: verifica dei tipi
 [tool.mypy]
-python_version = "3.13"
+python_version = "3.12"
 disallow_untyped_defs = true  # ogni funzione deve essere annotata
 # TODO (programmatore): quando pydantic è tra le dipendenze, aggiungere:
 # plugins = ["pydantic.mypy"]

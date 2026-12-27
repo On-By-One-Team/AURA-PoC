@@ -10,9 +10,13 @@ on:
   push:
     branches: [develop, main]
 
+# Il token della CI può solo leggere il repository.
+permissions:
+  contents: read
+
 jobs:
   # Il nome del job ("ci") è quello che la branch protection
-  # usa come controllo obbligatorio. 
+  # usa come controllo obbligatorio.
   ci:
     runs-on: ubuntu-latest
     steps:
@@ -22,8 +26,10 @@ jobs:
       # Installa Python.
       - uses: actions/setup-python@v5
         with:
-          # TODO (programmatore): usare la stessa versione di pyproject.toml.
-          python-version: "3.13"
+          # Stessa versione minima di pyproject.toml. Nella CI è fissa
+          # (non un intervallo) per avere risultati ripetibili.
+          # TODO (programmatore): aggiornare se il gruppo sceglie un'altra versione.
+          python-version: "3.12"
 
       # Installa gli strumenti di controllo.
       - name: Installazione dipendenze
