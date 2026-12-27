@@ -31,7 +31,7 @@ jobs:
         # sostituire con:  pip install -e ".[dev]"
         # (richiede di aggiungere in pyproject.toml la sezione di build,
         # ad esempio [build-system] con setuptools).
-        run: pip install ruff pytest pytest-cov
+        run: pip install ruff mypy pytest pytest-cov
 
       # Cerca errori e cattive pratiche nel codice.
       - name: Linter
@@ -41,12 +41,14 @@ jobs:
       - name: Formattazione
         run: ruff format --check .
 
+      # Controlla la coerenza delle annotazioni di tipo.
+      - name: Verifica dei tipi
+        run: mypy .
+
       # Esegue i test di unità.
       - name: Test di unità
         run: pytest tests/unit
 
-      # TODO: aggiungere la verifica dei tipi quando si sceglie
-      # lo strumento (mypy oppure ty).
       # TODO: aggiungere la build dell'immagine Docker quando
       # esiste il Dockerfile.
       # TODO: aggiungere eventuale controllo di copertura minima

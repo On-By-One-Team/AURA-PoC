@@ -43,4 +43,24 @@ Desktop.ini
 *.code-workspace
 *.sublime-workspace
 
-# Dipendenze e artefatti di build (da completare dopo la scelta dello stack tecnologico).
+# Python: bytecode e ambienti virtuali.
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Cache di ruff, mypy e pytest.
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+
+# Report di copertura (pytest-cov).
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Dipendenze e artefatti di build.
+*.egg-info/
+build/
+dist/
