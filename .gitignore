@@ -64,3 +64,6 @@ htmlcov/
 *.egg-info/
 build/
 dist/
+
+# Token salvati da aura-login: non committare mai.
+.aura_tokens.json

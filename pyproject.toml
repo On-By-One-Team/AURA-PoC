@@ -4,28 +4,41 @@
 # =============================================================================
 
 [project]
-name = "aura-poc"
-version = "0.0.0"
+name = "aura"
+version = "0.1.0"
 description = "AURA: server e client MCP per le KNX IoT 3rd Party API (PoC)"
+readme = "README.md"
 
 # Versione minima di Python supportata dal progetto.
 # TODO (programmatore): alzarla se il gruppo sceglie una versione più recente.
 requires-python = ">=3.12"
 
 # Librerie necessarie per FAR FUNZIONARE il programma.
-# TODO (programmatore): aggiungere qui le librerie quando servono
-# (esempio: "fastmcp", "httpx"), con la versione fissata (esempio: "httpx==0.28.1").
 # Ogni libreria aggiunta va motivata nella Pull Request.
-dependencies = []
+dependencies = [
+    "httpx>=0.29.0",
+    "mcp[cli]>=2,<3",
+]
+
+# Comandi installati insieme al progetto.
+[project.scripts]
+aura-server = "aura.server:main"
+aura-login = "aura.oauth:main"
+aura-chat = "aura.client.cli:main"
+
+# Sezione di build: permette di installare il codice in src/.
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
 
 # Librerie necessarie solo per SVILUPPARE (controlli e test), non per
 # eseguire il programma.
-[project.optional-dependencies]
+[dependency-groups]
 dev = [
     "ruff",  # linter + formatter
     "mypy",  # verifica dei tipi
-    "pytest",  # esecuzione dei test
-    "pytest-cov",  # misura della copertura dei test
+    "pytest>=9.2.0",  # esecuzione dei test
+    "pytest-cov>=7.1.0",  # misura della copertura dei test
     # TODO: fissare le versioni (esempio: "ruff==0.x.y") per avere
     # lo stesso risultato in locale e in CI.
 ]
@@ -38,12 +51,20 @@ line-length = 88
 [tool.mypy]
 python_version = "3.12"
 disallow_untyped_defs = true  # ogni funzione deve essere annotata
+mypy_path = "src"
+plugins = ["pydantic.mypy"]
+exclude = ["^tests/"]
 # TODO (programmatore): quando pydantic è tra le dipendenze, aggiungere:
 # plugins = ["pydantic.mypy"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/e2e/*" = ["ASYNC220", "ASYNC251"]
+"src/aura/client/agent.py" = ["BLE001"]
 
 # pytest: dove cercare i test
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-# TODO (programmatore): quando esiste codice in src/, aggiungere:
-# pythonpath = ["src"]
-# così i test possono importarlo.
+
+# coverage: quale pacchetto misurare
+[tool.coverage.run]
+source = ["aura"]

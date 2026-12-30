@@ -31,29 +31,27 @@ jobs:
           # TODO (programmatore): aggiornare se il gruppo sceglie un'altra versione.
           python-version: "3.12"
 
-      # Installa gli strumenti di controllo.
+      # Installa uv, il progetto e gli strumenti, con le versioni di uv.lock.
       - name: Installazione dipendenze
-        # TODO (programmatore): quando esiste il primo codice in src/,
-        # sostituire con:  pip install -e ".[dev]"
-        # (richiede di aggiungere in pyproject.toml la sezione di build,
-        # ad esempio [build-system] con setuptools).
-        run: pip install ruff mypy pytest pytest-cov
+        run: |
+          pip install uv
+          uv sync --locked
 
       # Cerca errori e cattive pratiche nel codice.
       - name: Linter
-        run: ruff check .
+        run: uv run ruff check .
 
       # Controlla che il codice sia formattato correttamente.
       - name: Formattazione
-        run: ruff format --check .
+        run: uv run ruff format --check .
 
       # Controlla la coerenza delle annotazioni di tipo.
       - name: Verifica dei tipi
-        run: mypy .
+        run: uv run mypy .
 
       # Esegue i test di unità.
       - name: Test di unità
-        run: pytest tests/unit
+        run: uv run pytest tests/unit
 
       # TODO: aggiungere la build dell'immagine Docker quando
       # esiste il Dockerfile.
